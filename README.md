@@ -2,7 +2,7 @@
 
 A responsive Student Portal built with HTML, CSS, and vanilla JavaScript that loads a list of 100 students and provides instant search and sorting features.
 
-**Live Deployment:** [https://student-management-portal-project..netlify.app/](https://student-management-portal-project..netlify.app/)
+**Live Deployment:** [https://student-management-portal-project.netlify.app/](https://student-management-portal-project.netlify.app/)
 
 ## Features
 
