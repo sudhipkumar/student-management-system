@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Portal</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="top-bar">
+        <span>Student Portal</span>
+    </header>
+
+    <main class="container">
+        <section class="search-row">
+            <input type="text" class="search-input" placeholder="Search" aria-label="Search" />
+            <button type="button" class="btn-black search-btn">Search</button>
+        </section>
+
+        <section class="sort-row">
+            <button type="button" class="btn-black">Sort A→Z</button>
+            <button type="button" class="btn-black">Sort Z→A</button>
+            <button type="button" class="btn-black">Sort By Marks</button>
+            <button type="button" class="btn-black">Sort By Passing</button>
+            <button type="button" class="btn-black">Sort By Class</button>
+            <button type="button" class="btn-black">Sort By Gender</button>
+        </section>
+
+        <section class="table-wrapper">
+            <table class="student-table">
+                <thead>
+                    <tr>
+                        <th class="col-id">ID</th>
+                        <th class="col-name">Name</th>
+                        <th class="col-gender">Gender</th>
+                        <th class="col-class">Class</th>
+                        <th class="col-marks">Marks</th>
+                        <th class="col-passing">Passing</th>
+                        <th class="col-email">Email</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="data-row">
+                        <td class="col-id">1</td>
+                        <td class="col-name">
+                            <div class="student-cell">
+                                <span class="avatar" aria-hidden="true">🤖</span>
+                                <span>Sudhip Kumar</span>
+                            </div>
+                        </td>
+                        <td class="col-gender">Male</td>
+                        <td class="col-class">12</td>
+                        <td class="col-marks">99</td>
+                        <td class="col-passing">Failed</td>
+                        <td class="col-email">sudhip@gmail.com</td>
+                    </tr>
+                    <tr class="empty-space-row" aria-hidden="true">
+                        <td class="col-id"></td>
+                        <td class="col-name"></td>
+                        <td class="col-gender"></td>
+                        <td class="col-class"></td>
+                        <td class="col-marks"></td>
+                        <td class="col-passing"></td>
+                        <td class="col-email"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+
+</html>
