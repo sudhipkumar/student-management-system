@@ -18,7 +18,7 @@ body {
   background-color: #050505;
   color: #ffffff;
   padding: 16px 22px;
-  font-size: 20px;
+  font-size: clamp(18px, 2vw, 20px);
   font-weight: 400;
   line-height: 1.2;
 }
@@ -38,9 +38,10 @@ body {
 
 .search-input {
   flex: 1;
+  min-width: 0;
   height: 54px;
   padding: 0 16px;
-  font-size: 18px;
+  font-size: clamp(15px, 1.5vw, 18px);
   color: #111111;
   background-color: #d6d6d6;
   border: 1px solid #6e6e6e;
@@ -60,7 +61,7 @@ body {
   background-color: #050505;
   color: #ffffff;
   border: none;
-  font-size: 18px;
+  font-size: clamp(14px, 1.35vw, 18px);
   font-weight: 400;
   cursor: pointer;
   display: inline-flex;
@@ -86,88 +87,72 @@ body {
 /* Sort buttons row */
 .sort-row {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 24px;
   margin-bottom: 22px;
 }
 
 .sort-row .btn-black {
-  height: 54px;
-  padding: 0 12px;
-  white-space: nowrap;
+  min-height: 54px;
+  padding: 8px 12px;
+  text-align: center;
 }
 
 /* Table */
 .table-wrapper {
   width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .student-table {
   width: 100%;
-  min-width: 820px;
   border-collapse: collapse;
   background-color: #d6d6d6;
   border: 1px solid #6e6e6e;
+  table-layout: auto;
 }
 
 .student-table th,
 .student-table td {
   border: 1px solid #6e6e6e;
-  font-size: 18px;
+  font-size: clamp(14px, 1.35vw, 18px);
   font-weight: 400;
   text-align: left;
   vertical-align: middle;
+  overflow-wrap: anywhere;
 }
 
 .student-table thead th {
-  height: 54px;
-  padding: 0 18px;
+  min-height: 54px;
+  padding: 10px 14px;
   color: #111111;
 }
 
 .student-table tbody .data-row td {
-  height: 52px;
-  padding: 0 18px;
+  min-height: 52px;
+  padding: 10px 14px;
 }
 
 /* Column alignment & sizing */
 .col-id {
-  width: 68px;
+  width: 64px;
   text-align: center !important;
   padding-left: 8px !important;
   padding-right: 8px !important;
-}
-
-.col-name {
-  width: 22%;
-}
-
-.col-gender {
-  width: 14%;
-}
-
-.col-class {
-  width: 13%;
-}
-
-.col-marks {
-  width: 14%;
-}
-
-.col-passing {
-  width: 15%;
-}
-
-.col-email {
-  width: 14%;
 }
 
 /* Name + avatar cell */
 .student-cell {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
+  min-width: 0;
+}
+
+.student-cell span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .avatar {
@@ -183,31 +168,72 @@ body {
   flex-shrink: 0;
 }
 
-/* Tall blank area below the first row, matching the screenshot */
-.empty-space-row td {
-  height: 410px;
-  vertical-align: top;
+/* Gender two-table view */
+.gender-section {
+  margin-bottom: 24px;
 }
 
-/* Responsive adjustments for smaller screens */
+.gender-section:last-child {
+  margin-bottom: 0;
+}
+
+.gender-heading {
+  font-size: clamp(16px, 1.5vw, 20px);
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #111111;
+}
+
+/* Responsive adjustments */
 @media (max-width: 1024px) {
+  .container {
+    padding: 16px;
+  }
+
   .sort-row {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
   }
 }
 
 @media (max-width: 640px) {
-  .search-row {
-    flex-direction: column;
+  .top-bar {
+    padding: 14px 16px;
   }
 
+  .container {
+    padding: 14px;
+  }
+
+  .search-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .search-input,
   .search-btn {
     width: 100%;
+    height: 48px;
   }
 
   .sort-row {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
+  }
+
+  .sort-row .btn-black {
+    min-height: 46px;
+    padding: 8px 8px;
+  }
+
+  .student-table thead th,
+  .student-table tbody .data-row td {
+    padding: 8px 10px;
+  }
+
+  .avatar {
+    width: 28px;
+    height: 28px;
+    font-size: 15px;
   }
 }
