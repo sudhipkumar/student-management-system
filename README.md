@@ -16,9 +16,9 @@ A responsive Student Portal built with HTML, CSS, and vanilla JavaScript that lo
 
 ## Project Structure
 
-- `index.html` — Page markup, search bar, sort buttons, and table structure.
-- `style.css` — Styling and responsive layout for desktop, tablet, and mobile screens.
-- `script.js` — Data fetching, search filtering, sorting logic, and DOM rendering.
+- `index.html` - Page markup, search bar, sort buttons, and table structure.
+- `style.css` - Styling and responsive layout for desktop, tablet, and mobile screens.
+- `script.js` - Data fetching, search filtering, sorting logic, and DOM rendering.
 
 ## How to Run Locally
 
