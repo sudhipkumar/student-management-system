@@ -179,7 +179,7 @@ function renderStudents() {
   const sorted = sortStudents(filtered, currentSort);
   tbody.innerHTML = sorted.map(buildRowHtml).join("");
 }
-
+//Sort mode detection based on button text
 function detectSortMode(buttonText) {
   const text = buttonText.replace(/\s+/g, " ").trim().toLowerCase();
   if (text.includes("a→z") || text.includes("a->z")) return "asc";
